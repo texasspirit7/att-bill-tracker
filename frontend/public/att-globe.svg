@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <clipPath id="att-clip">
+      <circle cx="150" cy="150" r="145"/>
+    </clipPath>
+  </defs>
+
+  <!-- Blue sphere base -->
+  <circle cx="150" cy="150" r="145" fill="#009FDB"/>
+
+  <!-- White stripes clipped to globe shape.
+       Each path: top edge (bezier bowing upward) + bottom edge (bezier bowing upward).
+       Stripe positions computed from sphere geometry: x_extent = sqrt(145²-(y-150)²).
+       Equal band spacing of 13px after a 68px blue top cap.                          -->
+  <g clip-path="url(#att-clip)" fill="white">
+    <!-- Stripe 1 (y 73–86) -->
+    <path d="M 27,73 Q 150,67 273,73 L 280,86 Q 150,80 20,86 Z"/>
+    <!-- Stripe 2 (y 99–112) -->
+    <path d="M 14,99 Q 150,92 286,99 L 290,112 Q 150,105 10,112 Z"/>
+    <!-- Stripe 3 (y 125–138) -->
+    <path d="M 7,125 Q 150,118 293,125 L 295,138 Q 150,131 5,138 Z"/>
+    <!-- Stripe 4 — equator (y 151–164) -->
+    <path d="M 5,151 Q 150,144 295,151 L 294,164 Q 150,157 6,164 Z"/>
+    <!-- Stripe 5 (y 177–190) -->
+    <path d="M 8,177 Q 150,170 292,177 L 289,190 Q 150,183 11,190 Z"/>
+    <!-- Stripe 6 (y 203–216) -->
+    <path d="M 15,203 Q 150,196 285,203 L 279,216 Q 150,210 21,216 Z"/>
+    <!-- Stripe 7 (y 229–242) -->
+    <path d="M 28,229 Q 150,223 272,229 L 262,242 Q 150,237 38,242 Z"/>
+    <!-- Stripe 8 (y 255–268) -->
+    <path d="M 50,255 Q 150,250 250,255 L 234,268 Q 150,264 66,268 Z"/>
+  </g>
+</svg>
