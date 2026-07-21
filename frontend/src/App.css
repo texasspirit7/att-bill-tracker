@@ -827,6 +827,33 @@ body {
   .bill-history-header {
     padding: 12px 14px;
   }
+
+  /* Payment group header: the flexible name column has flex-basis 0, so on
+     narrow screens it gets squeezed near-zero and its text wraps vertically
+     instead of the row itself stacking — force a column layout instead. */
+  .payment-group-header {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .payment-group-amount {
+    text-align: left !important;
+  }
+  .payment-group-actions {
+    flex-wrap: wrap;
+  }
+
+  /* User row: same fixed-width-siblings-crush-the-flexible-column issue as
+     the payment group header — stack instead of forcing everything onto one
+     nowrap row. */
+  .user-row {
+    flex-wrap: wrap;
+  }
+  .user-info {
+    flex-basis: 100%;
+  }
+  .user-actions {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 400px) {

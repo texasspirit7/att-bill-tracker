@@ -174,6 +174,7 @@ export default function Dashboard() {
               across {data.monthlyData.length} month{data.monthlyData.length !== 1 ? 's' : ''}
             </span>
           </h2>
+          <div className="table-scroll">
           <table className="table">
             <thead>
               <tr>
@@ -238,6 +239,7 @@ export default function Dashboard() {
               </tr>
             </tfoot>
           </table>
+          </div>
         </div>
       )}
 

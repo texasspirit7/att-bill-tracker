@@ -223,6 +223,7 @@ export default function Setup() {
             <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>
               Found {extracted.length} line{extracted.length !== 1 ? 's' : ''}. Edit any names before saving.
             </p>
+            <div className="table-scroll">
             <table className="table" style={{ marginBottom: 16 }}>
               <thead>
                 <tr>
@@ -256,6 +257,7 @@ export default function Setup() {
                 ))}
               </tbody>
             </table>
+            </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button
                 className="btn btn-primary"
@@ -321,6 +323,7 @@ export default function Setup() {
       {lines.length > 0 ? (
         <div className="card">
           <h2>Configured Lines</h2>
+          <div className="table-scroll">
           <table className="table">
             <thead>
               <tr>
@@ -398,6 +401,7 @@ export default function Setup() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       ) : (
         <div className="empty-state">
@@ -414,6 +418,7 @@ export default function Setup() {
           <strong>Auto-mark paid on save</strong> — when a new bill is saved, lines belonging to that payer group are automatically recorded as paid.
           Useful for the account holder who always pays their own lines.
         </p>
+        <div className="table-scroll">
         <table className="table">
           <thead>
             <tr>
@@ -449,6 +454,7 @@ export default function Setup() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

@@ -216,6 +216,7 @@ export default function Payments() {
             </button>
           </div>
           {showBalances && (
+            <div className="table-scroll">
             <table className="table" style={{ marginTop: 4 }}>
               <thead>
                 <tr>
@@ -265,6 +266,7 @@ export default function Payments() {
                 </tr>
               </tfoot>
             </table>
+            </div>
           )}
         </div>
       )}
@@ -320,9 +322,9 @@ export default function Payments() {
         return (
           <div key={group.name} className="card" style={{ marginBottom: 12, borderLeft: `4px solid ${status === 'paid' ? '#27AE60' : status === 'partial' ? '#F39C12' : '#E74C3C'}` }}>
             {/* Group header row */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <div className="payment-group-header" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <strong style={{ fontSize: 16 }}>{group.name}</strong>
                   <StatusBadge status={status} />
                   <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
@@ -337,7 +339,7 @@ export default function Payments() {
                 </div>
               </div>
 
-              <div style={{ textAlign: 'right' }}>
+              <div className="payment-group-amount" style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: 20, fontWeight: 700, color: status === 'paid' ? '#27AE60' : 'var(--text)' }}>
                   {fmt(totalOwed)}
                 </div>
@@ -346,7 +348,7 @@ export default function Payments() {
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <div className="payment-group-actions" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                 {status !== 'paid' ? (
                   <button className="btn btn-primary btn-sm" onClick={() => startMarkingGroup(group)}>
                     Mark Paid
@@ -406,6 +408,7 @@ export default function Payments() {
 
             {/* Expandable per-line breakdown */}
             {isExpanded && (
+              <div className="table-scroll">
               <table className="table" style={{ marginTop: 12, fontSize: 13 }}>
                 <thead>
                   <tr>
@@ -430,6 +433,7 @@ export default function Payments() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         );

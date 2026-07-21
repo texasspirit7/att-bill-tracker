@@ -192,6 +192,7 @@ export default function Review() {
           <h3 style={{ marginBottom: 8, fontSize: 14, color: 'var(--att-dark)' }}>
             Account-Level Adjustments
           </h3>
+          <div className="table-scroll">
           <table className="table" style={{ fontSize: 13 }}>
             <thead>
               <tr><th>Description</th><th>Amount</th><th>Applied to</th></tr>
@@ -215,6 +216,7 @@ export default function Review() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
